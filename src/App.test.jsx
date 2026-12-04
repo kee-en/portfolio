@@ -1,30 +1,85 @@
-import { render } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import App from './App';
 
+const sharedData = {
+  basic_info: {
+    name: 'Portfolio',
+    titles: [],
+    image: 'ProfilePic.png',
+    social: [],
+  },
+  skills: {
+    icons: [
+      { name: 'PHP' },
+      { name: 'Bash' },
+    ],
+  },
+};
+
+const resumeData = {
+  basic_info: {
+    description: 'Portfolio description',
+    section_name: {},
+  },
+  projects: [{
+    title: 'Worky Philippines',
+    startDate: '2020',
+    description: 'Project description',
+    images: ['images/portfolio/worky/workyHome.png'],
+    technologies: [{ name: 'PHP' }],
+  }],
+  experience: [{
+    company: 'Springboard Philippines',
+    title: 'Developer',
+    years: '05.2018 - 10.2021',
+    mainTech: ['PHP'],
+    technologies: ['Jira'],
+  }],
+};
+
+function mockPortfolioRequests({ failShared = false } = {}) {
+  return vi.stubGlobal('fetch', vi.fn(url => {
+    if (String(url).includes('portfolio_shared_data.json') && failShared) {
+      return Promise.resolve({ ok: false, status: 503 });
+    }
+
+    return Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(
+        String(url).includes('portfolio_shared_data.json') ? sharedData : resumeData
+      ),
+    });
+  }));
+}
+
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({
-    ok: true,
-    json: () => Promise.resolve({
-      basic_info: {
-        name: 'Portfolio',
-        titles: [],
-        image: 'ProfilePic.png',
-        social: [],
-        description: 'Portfolio',
-        description_header: 'Hello',
-        section_name: {
-          about: 'About',
-        },
-      },
-    }),
-  })));
+  mockPortfolioRequests();
 });
 
 afterEach(() => {
+  cleanup();
   vi.unstubAllGlobals();
 });
 
-it('renders without crashing', () => {
+it('preserves shared skills and role technologies', async () => {
   expect(render(<App />)).toBeTruthy();
+  expect(await screen.findByText('Bash')).toBeInTheDocument();
+  expect(await screen.findAllByText('Jira')).not.toHaveLength(0);
+});
+
+it('makes expanded project galleries keyboard-scrollable', async () => {
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: /Worky Philippines/ }));
+
+  const gallery = screen.getByRole('region', { name: /Worky Philippines screenshots/ });
+  expect(gallery).toHaveAttribute('tabindex', '0');
+});
+
+it('keeps resume data visible when profile data fails', async () => {
+  mockPortfolioRequests({ failShared: true });
+  render(<App />);
+
+  expect((await screen.findAllByText('Springboard Philippines'))).not.toHaveLength(0);
+  expect(await screen.findByRole('alert')).toHaveTextContent('portfolio_shared_data.json (503)');
 });

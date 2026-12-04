@@ -3,24 +3,41 @@ import "./App.scss";
 
 const email = "kiendolorfo@gmail.com";
 
-const skillGroups = [
+const skillGroupRules = [
   {
     label: "Backend",
-    items: ["PHP", "Python", "Django", "Django REST", "Node.js", "CodeIgniter"],
+    matches: ["php", "python", "codeigniter", "django", "django rest", "nodejs"],
   },
   {
     label: "Cloud & delivery",
-    items: ["Azure", "AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Jenkins"],
+    matches: ["azure", "aws", "docker", "kubernetes", "terraform", "github actions", "jenkins", "ansible", "podman", "git", "github"],
   },
   {
     label: "Data & systems",
-    items: ["PostgreSQL", "MySQL", "Linux", "Redis", "Grafana", "Ansible"],
+    matches: ["mariadb/mysql", "postgresql", "linux", "redis", "grafana", "apache", "nginx", "bash", "ssh"],
   },
   {
     label: "Interfaces",
-    items: ["JavaScript", "React", "HTML5", "CSS3", "jQuery", "AngularJS"],
+    matches: ["javascript", "jquery", "html5", "css3", "reactjs", "angularjs"],
   },
 ];
+
+function buildSkillGroups(skills = []) {
+  const normalizedSkills = skills.map(skill => skill.name);
+  const assigned = new Set();
+  const groups = skillGroupRules.map(group => {
+    const items = normalizedSkills.filter(name => group.matches.includes(name.toLowerCase()));
+    items.forEach(name => assigned.add(name));
+    return { label: group.label, items };
+  }).filter(group => group.items.length);
+  const remaining = normalizedSkills.filter(name => !assigned.has(name));
+
+  if (remaining.length) {
+    groups.push({ label: "Additional tools", items: remaining });
+  }
+
+  return groups;
+}
 
 function assetUrl(path) {
   return new URL(path.replace(/^\//, ""), document.baseURI).href;
@@ -46,16 +63,28 @@ function App() {
       return response.json();
     };
 
-    Promise.all([
+    Promise.allSettled([
       loadJson("portfolio_shared_data.json"),
       loadJson("res_primaryLanguage.json"),
     ])
-      .then(([shared, resume]) => {
-        setSharedData(shared);
-        setResumeData(resume);
-        document.title = `${shared.basic_info.name} — DevOps, Software & AI Engineer`;
-      })
-      .catch(error => setLoadError(error.message));
+      .then(([sharedResult, resumeResult]) => {
+        if (sharedResult.status === "fulfilled") {
+          setSharedData(sharedResult.value);
+          document.title = `${sharedResult.value.basic_info.name} — DevOps, Software & AI Engineer`;
+        }
+
+        if (resumeResult.status === "fulfilled") {
+          setResumeData(resumeResult.value);
+        }
+
+        const errors = [sharedResult, resumeResult]
+          .filter(result => result.status === "rejected")
+          .map(result => result.reason.message);
+
+        if (errors.length) {
+          setLoadError(errors.join(" "));
+        }
+      });
   }, []);
 
   const profile = sharedData?.basic_info ?? {};
@@ -80,6 +109,10 @@ function App() {
   const currentRole = useMemo(
     () => experience.find(item => item.years?.toLowerCase().includes("present")),
     [experience]
+  );
+  const skillGroups = useMemo(
+    () => buildSkillGroups(sharedData?.skills?.icons),
+    [sharedData]
   );
 
   return (
@@ -213,7 +246,12 @@ function App() {
                     <span className="project-toggle" aria-hidden="true">{isExpanded ? "−" : "+"}</span>
                   </button>
                   <div className="project-detail" id={`project-${index}`} hidden={!isExpanded}>
-                    <div className="project-media">
+                    <div
+                      className="project-media"
+                      role="region"
+                      aria-label={`${project.title} screenshots; use arrow keys to scroll`}
+                      tabIndex={0}
+                    >
                       {project.images?.map((imagePath, imageIndex) => (
                         <img
                           key={imagePath}
@@ -278,7 +316,9 @@ function App() {
                   <p>{role.company}</p>
                 </div>
                 <div className="experience-tech">
-                  {role.mainTech.map(item => <span key={item}>{item}</span>)}
+                  {[...new Set([...(role.mainTech ?? []), ...(role.technologies ?? [])])].map(item => (
+                    <span key={item}>{item}</span>
+                  ))}
                 </div>
               </article>
             ))}
