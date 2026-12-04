@@ -320,11 +320,16 @@ button {
   margin-top: 0.9rem !important;
 }
 
+.portfolio-data-state {
+  min-height: 3.25rem;
+  margin: 0 4.5vw;
+}
+
 .load-error {
   display: flex;
   gap: 1rem;
   align-items: center;
-  margin: 2rem 4.5vw;
+  margin: 1.25rem 0;
   padding: 1rem;
   border: 2px solid #b3261e;
 }
@@ -339,7 +344,7 @@ button {
 }
 
 .load-status {
-  margin: 2rem 4.5vw;
+  margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;

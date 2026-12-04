@@ -26,7 +26,7 @@ const resumeData = {
     title: 'Worky Philippines',
     startDate: '2020',
     description: 'Project description',
-    images: ['images/portfolio/worky/workyHome.png'],
+    images: ['images/optimized/portfolio/worky/workyHome.jpg'],
     technologies: [{ name: 'PHP' }],
   }],
   experience: [{
@@ -71,6 +71,7 @@ it('preserves shared skills and role technologies', async () => {
 it('announces portfolio loading and then clears the loading state', async () => {
   render(<App />);
   expect(screen.getByText('Loading portfolio details…')).toBeInTheDocument();
+  expect(document.querySelector('.portfolio-data-state')).not.toBeNull();
   expect(await screen.findByText('Bash')).toBeInTheDocument();
   expect(screen.queryByText('Loading portfolio details…')).not.toBeInTheDocument();
 });
@@ -87,6 +88,10 @@ it('makes expanded project galleries keyboard-scrollable', async () => {
 
   const gallery = screen.getByRole('region', { name: /Worky Philippines screenshots/ });
   expect(gallery).toHaveAttribute('tabindex', '0');
+
+  const galleryImage = gallery.querySelector('img');
+  expect(galleryImage).toHaveAttribute('srcset');
+  expect(galleryImage).toHaveAttribute('sizes');
 });
 
 it('keeps resume data visible when profile data fails', async () => {

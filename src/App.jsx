@@ -43,6 +43,18 @@ function assetUrl(path) {
   return new URL(path.replace(/^\//, ""), document.baseURI).href;
 }
 
+function responsiveImageSources(imagePath) {
+  if (!/\.jpg$/i.test(imagePath)) {
+    return undefined;
+  }
+  const basePath = imagePath.replace(/\.jpg$/i, "");
+  return [
+      `${assetUrl(`${basePath}-800w.jpg`)} 800w`,
+      `${assetUrl(`${basePath}-1200w.jpg`)} 1200w`,
+      `${assetUrl(imagePath)} 1600w`,
+  ].join(", ");
+}
+
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 }
@@ -286,20 +298,22 @@ function App() {
           </div>
         </section>
 
-        {loadError ? (
-          <div className="load-error" role="alert">
-            <strong>Portfolio data could not be loaded.</strong>
-            <span>{loadError}</span>
-            <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
-              Try loading again
-            </button>
-          </div>
-        ) : null}
-        {isLoading ? (
-          <div className="load-status" role="status" aria-live="polite">
-            Loading portfolio details…
-          </div>
-        ) : null}
+        <div className="portfolio-data-state">
+          {loadError ? (
+            <div className="load-error" role="alert">
+              <strong>Portfolio data could not be loaded.</strong>
+              <span>{loadError}</span>
+              <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
+                Try loading again
+              </button>
+            </div>
+          ) : null}
+          {isLoading ? (
+            <div className="load-status" role="status" aria-live="polite">
+              Loading portfolio details…
+            </div>
+          ) : null}
+        </div>
 
         <section className="about section-rule" id="about">
           <div className="section-heading">
@@ -366,6 +380,8 @@ function App() {
                         <img
                           key={imagePath}
                           src={assetUrl(imagePath)}
+                          srcSet={responsiveImageSources(imagePath)}
+                          sizes="(max-width: 680px) 88vw, (max-width: 900px) 72vw, 720px"
                           alt={`${project.title} interface ${imageIndex + 1}`}
                           loading="lazy"
                           width="1600"
