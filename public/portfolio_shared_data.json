@@ -19,6 +19,11 @@
         "name": "instagram",
         "url": "https://www.instagram.com/kndlrf/",
         "class": "fab fa-instagram"
+      },
+      {
+        "name": "linkedin",
+        "url": "https://www.linkedin.com/in/kien-dolorfo/",
+        "class": "fab fa-linkedin"
       }
     ],
     "image": "ProfilePic.jpg"

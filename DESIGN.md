@@ -1,3 +1,25 @@
+---
+name: Developer portfolio
+description: A technical field-manual portfolio for software, cloud, and DevOps work
+colors:
+  paper: "#f3f1e8"
+  ink: "#111411"
+  blueprint: "#1748d1"
+  signal: "#d7ff38"
+  line: "rgba(17, 20, 17, 0.24)"
+  muted: "#5f625c"
+  white: "#ffffff"
+  deploy-text: "#e8ebdf"
+  portrait-tint: "#b4c3fa"
+  contact-copy: "#d8e0ff"
+  image-placeholder: "#d8dcdf"
+  error: "#b3261e"
+  signal-soft: "rgba(215, 255, 56, 0.35)"
+  signal-wash: "rgba(215, 255, 56, 0.18)"
+  white-quiet: "rgba(255, 255, 255, 0.18)"
+  white-rule: "rgba(255, 255, 255, 0.65)"
+---
+
 # Developer portfolio design system
 
 ## Direction
@@ -17,12 +39,15 @@ The portfolio is a technical field manual rather than a generic dark terminal pa
 - `Newsreader` adds a measured editorial voice to introductions, role labels, project descriptions, and job titles.
 - Consolas is limited to authentic deployment-log information.
 
-## Color
+## Colors
 
-- Paper `#f3f1e8`: primary reading surface
-- Ink `#111411`: text and structural elements
-- Blueprint `#1748d1`: identity, navigation, project media, and contact field
-- Signal `#d7ff38`: live state and high-emphasis interaction
+- **Paper** is the primary reading surface.
+- **Ink** carries text and structural elements.
+- **Blueprint** identifies navigation, project media, and contact surfaces.
+- **Signal** marks live state and high-emphasis interaction.
+- **Muted** supports secondary copy without replacing the ink-led hierarchy.
+- **Deploy text**, **portrait tint**, **contact copy**, and **image placeholder** support specific presentation roles.
+- **Error** is reserved for failed data states.
 
 ## Interaction
 

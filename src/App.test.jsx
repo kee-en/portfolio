@@ -7,7 +7,10 @@ const sharedData = {
     name: 'Portfolio',
     titles: [],
     image: 'ProfilePic.png',
-    social: [],
+    social: [{
+      name: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/kien-dolorfo/',
+    }],
   },
   skills: {
     icons: [
@@ -66,6 +69,13 @@ it('preserves shared skills and role technologies', async () => {
   expect(render(<App />)).toBeTruthy();
   expect(await screen.findByText('Bash')).toBeInTheDocument();
   expect(await screen.findAllByText('Jira')).not.toHaveLength(0);
+});
+
+it('renders the LinkedIn profile link', async () => {
+  render(<App />);
+  const linkedIn = await screen.findByRole('link', { name: 'LinkedIn' });
+  expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/kien-dolorfo/');
+  expect(linkedIn).toHaveAttribute('rel', 'noreferrer');
 });
 
 it('announces portfolio loading and then clears the loading state', async () => {
