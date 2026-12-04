@@ -15,6 +15,7 @@
   --signal-wash: rgba(215, 255, 56, 0.18);
   --white-quiet: rgba(255, 255, 255, 0.18);
   --white-rule: rgba(255, 255, 255, 0.65);
+  --ink-shadow: rgba(17, 20, 17, 0.18);
   --serif: "Newsreader", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
@@ -762,6 +763,31 @@ button {
   align-items: center;
 }
 
+.back-to-top {
+  position: fixed;
+  z-index: 30;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--signal);
+  box-shadow: 0 4px 14px var(--ink-shadow);
+  font-size: 1.35rem;
+  font-weight: 700;
+  transition: transform 180ms ease-out, background-color 180ms ease-out;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -968,7 +994,8 @@ button {
   }
 
   .nav-links > a:not(.nav-contact)::after,
-  .project.is-expanded .project-detail {
+  .project.is-expanded .project-detail,
+  .back-to-top {
     animation: none;
     transition: none;
   }

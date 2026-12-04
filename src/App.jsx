@@ -70,6 +70,7 @@ function App() {
   const [emailCopyStatus, setEmailCopyStatus] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const emailResetTimerRef = useRef(null);
 
   const copyEmail = async () => {
@@ -135,6 +136,16 @@ function App() {
     window.addEventListener("keydown", closeMenu);
     return () => window.removeEventListener("keydown", closeMenu);
   }, [menuOpen]);
+
+  useEffect(() => {
+    const updateBackToTop = () => {
+      setShowBackToTop(window.scrollY >= window.innerHeight);
+    };
+
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
+  }, []);
 
   useEffect(() => {
     setLoadError("");
@@ -474,6 +485,12 @@ function App() {
           </a>
         </section>
       </main>
+
+      {showBackToTop ? (
+        <a className="back-to-top" href="#top" aria-label="Back to top">
+          <span aria-hidden="true">↑</span>
+        </a>
+      ) : null}
 
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} {siteName}</span>

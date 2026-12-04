@@ -127,6 +127,16 @@ it('provides a retry action when portfolio data fails', async () => {
   expect(await screen.findByRole('button', { name: 'Try loading again' })).toBeInTheDocument();
 });
 
+it('shows a back-to-top control after scrolling one viewport', () => {
+  render(<App />);
+  Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: 801 });
+
+  fireEvent.scroll(window);
+
+  expect(screen.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#top');
+});
+
 it('closes the mobile menu with Escape and restores focus', async () => {
   render(<App />);
   const menuButton = screen.getByRole('button', { name: 'Menu' });

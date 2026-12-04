@@ -18,6 +18,7 @@ colors:
   signal-wash: "rgba(215, 255, 56, 0.18)"
   white-quiet: "rgba(255, 255, 255, 0.18)"
   white-rule: "rgba(255, 255, 255, 0.65)"
+  ink-shadow: "rgba(17, 20, 17, 0.18)"
 ---
 
 # Developer portfolio design system
