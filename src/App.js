@@ -12,7 +12,7 @@ import Skills from "./components/Skills";
 class App extends Component {
 
   constructor(props) {
-    super();
+    super(props);
     this.state = {
       foo: "bar",
       resumeData: {},
