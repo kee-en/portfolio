@@ -84,6 +84,13 @@ it('keeps resume data visible when profile data fails', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('portfolio_shared_data.json (503)');
 });
 
+it('provides a retry action when portfolio data fails', async () => {
+  mockPortfolioRequests({ failShared: true });
+  render(<App />);
+
+  expect(await screen.findByRole('button', { name: 'Try loading again' })).toBeInTheDocument();
+});
+
 it('closes the mobile menu with Escape and restores focus', async () => {
   render(<App />);
   const menuButton = screen.getByRole('button', { name: 'Menu' });

@@ -225,6 +225,7 @@ button {
 }
 
 .text-link {
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-bottom: 1px solid var(--ink);
@@ -319,9 +320,31 @@ button {
 .load-error {
   display: flex;
   gap: 1rem;
+  align-items: center;
   margin: 2rem 4.5vw;
   padding: 1rem;
   border: 2px solid #b3261e;
+}
+
+.load-error button {
+  min-height: 44px;
+  margin-left: auto;
+  border: 1px solid #b3261e;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 680px) {
+  .load-error {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .load-error button {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .section-rule {
@@ -408,6 +431,11 @@ button {
   border-top: 1px solid var(--ink);
 }
 
+.project-heading {
+  margin: 0;
+  font: inherit;
+}
+
 .project:last-child {
   border-bottom: 1px solid var(--ink);
 }
@@ -439,6 +467,8 @@ button {
   font-size: clamp(1.5rem, 3vw, 3.4rem);
   font-weight: 500;
   letter-spacing: -0.04em;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .project-toggle {
@@ -692,6 +722,12 @@ button {
 
 .site-footer a:hover {
   color: var(--signal);
+}
+
+.site-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
 }
 
 @media (max-width: 900px) {

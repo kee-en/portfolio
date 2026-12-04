@@ -55,45 +55,59 @@ function App() {
   const [loadError, setLoadError] = useState("");
   const menuButtonRef = useRef(null);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [emailCopyStatus, setEmailCopyStatus] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const emailResetTimerRef = useRef(null);
 
-  const copyEmail = () => {
-    const textLink = document.querySelector(".text-link");
-    const navContact = document.querySelector(".nav-contact");
-    const contactLink = document.querySelector(".contact-link");
-    const status = document.querySelector(".email-action-status");
+  const copyEmail = async () => {
+    let copied = false;
 
-    if (textLink) textLink.textContent = "Email copied ↗";
-    if (navContact) navContact.textContent = "Email copied ↗";
-    if (contactLink) contactLink.textContent = "Email address copied";
-    if (status) status.textContent = "Email address copied";
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(email).catch(() => {});
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        copied = false;
       }
+    }
+
+    if (!copied) {
       const textarea = document.createElement("textarea");
       textarea.value = email;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
       textarea.select();
-      if (typeof document.execCommand === "function") {
-        document.execCommand("copy");
+      try {
+        copied = typeof document.execCommand === "function"
+          ? document.execCommand("copy")
+          : false;
+      } catch {
+        copied = false;
+      } finally {
+        textarea.remove();
       }
-      textarea.remove();
-    } catch {
-      // Clipboard APIs are unavailable in some embedded browsers.
     }
 
-    setEmailCopied(true);
-    window.setTimeout(() => {
+    setEmailCopied(copied);
+    setEmailCopyStatus(copied
+      ? "Email address copied"
+      : `Could not copy automatically. Email: ${email}`);
+
+    if (emailResetTimerRef.current) {
+      window.clearTimeout(emailResetTimerRef.current);
+    }
+    emailResetTimerRef.current = window.setTimeout(() => {
       setEmailCopied(false);
-      if (textLink) textLink.textContent = "Email me ↗";
-      if (navContact) navContact.textContent = "Start a conversation ↗";
-      if (contactLink) contactLink.textContent = `${email} ↗`;
-      if (status) status.textContent = "";
+      setEmailCopyStatus("");
     }, 2400);
   };
+
+  useEffect(() => () => {
+    if (emailResetTimerRef.current) {
+      window.clearTimeout(emailResetTimerRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -110,6 +124,7 @@ function App() {
   }, [menuOpen]);
 
   useEffect(() => {
+    setLoadError("");
     const loadJson = async path => {
       const response = await fetch(assetUrl(path));
       if (!response.ok) {
@@ -140,7 +155,7 @@ function App() {
           setLoadError(errors.join(" "));
         }
       });
-  }, []);
+  }, [loadAttempt]);
 
   const profile = sharedData?.basic_info ?? {};
   const resume = resumeData?.basic_info ?? {};
@@ -215,7 +230,7 @@ function App() {
         </div>
       </nav>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero" id="top">
           <div className="hero-copy">
             <p className="status-line"><span /> Available for the right problems</p>
@@ -237,7 +252,7 @@ function App() {
               </button>
             </div>
             <span id="email-action-status" className="email-action-status" role="status" aria-live="polite">
-              {emailCopied ? "Email address copied" : ""}
+              {emailCopyStatus}
             </span>
           </div>
 
@@ -263,6 +278,9 @@ function App() {
           <div className="load-error" role="alert">
             <strong>Portfolio data could not be loaded.</strong>
             <span>{loadError}</span>
+            <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
+              Try loading again
+            </button>
           </div>
         ) : null}
 
@@ -306,18 +324,20 @@ function App() {
               const isExpanded = expandedProject === index;
               return (
                 <article className={`project ${isExpanded ? "is-expanded" : ""}`} key={project.title}>
-                  <button
-                    className="project-summary"
-                    type="button"
-                    aria-expanded={isExpanded}
-                    aria-controls={`project-${index}`}
-                    onClick={() => setExpandedProject(isExpanded ? null : index)}
-                  >
-                    <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="project-title">{project.title}</span>
-                    <span className="project-year">{project.startDate}</span>
-                    <span className="project-toggle" aria-hidden="true">{isExpanded ? "−" : "+"}</span>
-                  </button>
+                  <h3 className="project-heading">
+                    <button
+                      className="project-summary"
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-controls={`project-${index}`}
+                      onClick={() => setExpandedProject(isExpanded ? null : index)}
+                    >
+                      <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="project-title">{project.title}</span>
+                      <span className="project-year">{project.startDate}</span>
+                      <span className="project-toggle" aria-hidden="true">{isExpanded ? "−" : "+"}</span>
+                    </button>
+                  </h3>
                   <div className="project-detail" id={`project-${index}`} hidden={!isExpanded}>
                     <div
                       className="project-media"
