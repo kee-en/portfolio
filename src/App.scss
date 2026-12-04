@@ -69,7 +69,8 @@ button {
 }
 
 .site-nav {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -77,6 +78,7 @@ button {
   min-height: 88px;
   padding: 0 4.5vw;
   border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .wordmark {
@@ -777,6 +779,8 @@ button {
 @media (max-width: 680px) {
   .site-nav {
     min-height: 72px;
+    padding-right: max(4.5vw, env(safe-area-inset-right));
+    padding-left: max(4.5vw, env(safe-area-inset-left));
   }
 
   .menu-button {
@@ -796,6 +800,9 @@ button {
     padding: 1rem 4.5vw 1.5rem;
     border-bottom: 1px solid var(--line);
     background: var(--paper);
+    max-height: calc(100svh - 72px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .nav-links.is-open {
@@ -834,6 +841,15 @@ button {
     gap: 1.4rem;
   }
 
+  .hero-actions .button,
+  .hero-actions .text-link {
+    width: 100%;
+  }
+
+  .hero-actions .text-link {
+    justify-content: flex-start;
+  }
+
   .hero-visual {
     min-height: auto;
   }
@@ -864,6 +880,14 @@ button {
 
   .project-media {
     grid-auto-columns: 88%;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .project-media img {
+    scroll-snap-align: start;
   }
 
   .project-media img {
@@ -891,6 +915,7 @@ button {
 
   .contact-link {
     align-items: flex-start;
+    min-height: 44px;
     gap: 1rem;
     overflow-wrap: anywhere;
   }
@@ -899,6 +924,7 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 1.5rem;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
   }
 
   .site-footer div {
@@ -915,5 +941,62 @@ button {
   .project.is-expanded .project-detail {
     animation: none;
     transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav-links a,
+  .nav-contact,
+  .project-summary,
+  .contact-link,
+  .site-footer a {
+    min-height: 44px;
+  }
+
+  .project-summary:active,
+  .button:active,
+  .text-link:active,
+  .nav-contact:active,
+  .contact-link:active {
+    background: var(--signal);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 4rem;
+  }
+
+  .hero-role {
+    font-size: 1.55rem;
+  }
+
+  .section-heading h2,
+  .contact h2 {
+    font-size: 2.25rem;
+  }
+
+  .project-summary {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 2.5rem;
+  }
+
+  .project-title {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 680px) and (orientation: landscape) {
+  .portrait-frame {
+    min-height: 28rem;
+  }
+
+  .hero-copy {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .nav-links {
+    max-height: calc(100svh - 72px);
   }
 }
