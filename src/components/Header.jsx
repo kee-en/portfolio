@@ -1,6 +1,51 @@
-import React, { Component } from "react";
-import Typical from "react-typical";
+import React, { Component, useEffect, useMemo, useState } from "react";
 import Switch from "react-switch";
+
+function Typewriter({ steps, loop = 1, wrapper: Wrapper = "span", className }) {
+  const messages = useMemo(
+    () => (steps || []).filter(step => typeof step === "string" && step.length > 0),
+    [steps]
+  );
+  const pause = Number((steps || []).find(step => typeof step === "number")) || 1000;
+  const [messageIndex, setMessageIndex] = useState(0);
+  const [characterIndex, setCharacterIndex] = useState(0);
+  const [completedLoops, setCompletedLoops] = useState(0);
+
+  useEffect(() => {
+    if (!messages.length) return undefined;
+
+    const message = messages[messageIndex];
+    if (characterIndex < message.length) {
+      const timer = setTimeout(
+        () => setCharacterIndex(index => index + 1),
+        45
+      );
+      return () => clearTimeout(timer);
+    }
+
+    const timer = setTimeout(() => {
+      const isLastMessage = messageIndex === messages.length - 1;
+
+      if (isLastMessage && loop !== Infinity && completedLoops >= loop - 1) {
+        return;
+      }
+
+      if (isLastMessage) {
+        setCompletedLoops(value => value + 1);
+      }
+      setCharacterIndex(0);
+      setMessageIndex(index => (index + 1) % messages.length);
+    }, pause);
+
+    return () => clearTimeout(timer);
+  }, [characterIndex, completedLoops, loop, messageIndex, messages, pause]);
+
+  return (
+    <Wrapper className={className}>
+      {messages.length ? messages[messageIndex].slice(0, characterIndex) : ""}
+    </Wrapper>
+  );
+}
 
 class Header extends Component {
   titles = [];
@@ -30,10 +75,6 @@ class Header extends Component {
       this.titles = this.props.sharedData.titles.map(x => [ x.toUpperCase(), 1500 ] ).flat();
     }
 
-    const HeaderTitleTypeAnimation = React.memo( () => {
-      return <Typical className="title-styles" steps={this.titles} loop={50} />
-    }, () => true);
-
     return (
       <header id="home" style={{ height: window.innerHeight - 90, display: 'block' }}>
         <div className="row aligner" style={{height: '100%'}}>
@@ -42,10 +83,10 @@ class Header extends Component {
               <span className="iconify header-icon" data-icon="la:laptop-code" data-inline="false"></span>
               <br/>
               <h1 className="mb-0">
-                <Typical steps={[name]} wrapper="p" />
+                <Typewriter steps={[name]} wrapper="p" />
               </h1>
               <div className="title-container">
-                <HeaderTitleTypeAnimation />
+                <Typewriter className="title-styles" steps={this.titles} loop={50} />
               </div>
               <Switch
                 checked={this.state.checked}
