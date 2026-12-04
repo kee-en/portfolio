@@ -22,19 +22,19 @@ const skillGroupRules = [
   },
 ];
 
+const projectOutcomes = {
+  "Worky Philippines": "Job applications with candidate scoring and matching",
+  "Alphera ERP": "Hiring and marine employee management in one workspace",
+  "Samsung Free": "Curated entertainment across news, podcasts, TV and games",
+  "Samsung Cloud": "Service monitoring and infrastructure security automation",
+};
+
 function buildSkillGroups(skills = []) {
   const normalizedSkills = skills.map(skill => skill.name);
-  const assigned = new Set();
   const groups = skillGroupRules.map(group => {
     const items = normalizedSkills.filter(name => group.matches.includes(name.toLowerCase()));
-    items.forEach(name => assigned.add(name));
     return { label: group.label, items };
   }).filter(group => group.items.length);
-  const remaining = normalizedSkills.filter(name => !assigned.has(name));
-
-  if (remaining.length) {
-    groups.push({ label: "Additional tools", items: remaining });
-  }
 
   return groups;
 }
@@ -59,69 +59,32 @@ function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 }
 
+function projectImageAlt(projectTitle, imagePath, imageIndex) {
+  const fileName = imagePath.toLowerCase();
+  const descriptions = {
+    "workyhome": "home and job discovery",
+    "workylist": "job listings",
+    "workylogin": "sign-in",
+    "workysignup": "registration",
+    "alpheraform": "employee details",
+    "alpherafront": "employee management dashboard",
+    "samsungfreeapp": "Samsung Free content center",
+    "samsungcloud": "cloud monitoring dashboard",
+  };
+  const key = Object.keys(descriptions).find(name => fileName.includes(name));
+  return `${projectTitle} — ${key ? descriptions[key] : `interface view ${imageIndex + 1}`}`;
+}
+
 function App() {
   const [sharedData, setSharedData] = useState(null);
   const [resumeData, setResumeData] = useState(null);
-  const [expandedProject, setExpandedProject] = useState(null);
+  const [expandedProject, setExpandedProject] = useState(3);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loadError, setLoadError] = useState("");
   const menuButtonRef = useRef(null);
-  const [emailCopied, setEmailCopied] = useState(false);
-  const [emailCopyStatus, setEmailCopyStatus] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const emailResetTimerRef = useRef(null);
-
-  const copyEmail = async () => {
-    let copied = false;
-
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(email);
-        copied = true;
-      } catch {
-        copied = false;
-      }
-    }
-
-    if (!copied) {
-      const textarea = document.createElement("textarea");
-      textarea.value = email;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        copied = typeof document.execCommand === "function"
-          ? document.execCommand("copy")
-          : false;
-      } catch {
-        copied = false;
-      } finally {
-        textarea.remove();
-      }
-    }
-
-    setEmailCopied(copied);
-    setEmailCopyStatus(copied
-      ? "Email address copied"
-      : `Could not copy automatically. Email: ${email}`);
-
-    if (emailResetTimerRef.current) {
-      window.clearTimeout(emailResetTimerRef.current);
-    }
-    emailResetTimerRef.current = window.setTimeout(() => {
-      setEmailCopied(false);
-      setEmailCopyStatus("");
-    }, 2400);
-  };
-
-  useEffect(() => () => {
-    if (emailResetTimerRef.current) {
-      window.clearTimeout(emailResetTimerRef.current);
-    }
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -245,23 +208,20 @@ function App() {
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
-          <button
+          <a
             className="nav-contact"
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              copyEmail();
-            }}
+            href={`mailto:${email}`}
+            onClick={() => setMenuOpen(false)}
           >
-            {emailCopied ? "Email copied" : "Start a conversation"} <Arrow diagonal />
-          </button>
+            Start a conversation <Arrow diagonal />
+          </a>
         </div>
       </nav>
 
       <main id="main" tabIndex={-1}>
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="status-line"><span /> Available for the right problems</p>
+            <p className="status-line"><span /> Open to software, cloud, and DevOps work</p>
             <h1>Kien<br />Dolorfo</h1>
             <p className="hero-role">DevOps, Software &amp; AI Engineer</p>
             <p className="hero-intro">
@@ -270,18 +230,14 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="button button-dark" href="#work">Explore selected work <Arrow /></a>
-              <button
+              <a
                 className="text-link"
-                type="button"
-                onClick={copyEmail}
-                aria-describedby="email-action-status"
+                href={`mailto:${email}`}
+                aria-label={`Email Kien Dolorfo at ${email}`}
               >
-                {emailCopied ? "Email copied" : "Email me"} <Arrow diagonal />
-              </button>
+                Email me <Arrow diagonal />
+              </a>
             </div>
-            <span id="email-action-status" className="email-action-status" role="status" aria-live="polite">
-              {emailCopyStatus}
-            </span>
           </div>
 
           <div className="hero-visual" aria-label="Profile and current status">
@@ -298,13 +254,13 @@ function App() {
             </div>
             <div className="deploy-log">
               <div className="deploy-log-head">
-                <span>current-status.log</span>
-                <span className="live-indicator">LIVE</span>
+                <span>working-status.log</span>
+                <span className="live-indicator">CURRENT</span>
               </div>
               <p><span>01</span> build reliable systems</p>
               <p><span>02</span> automate the repeatable</p>
               <p><span>03</span> observe what matters</p>
-              <p className="deploy-success"><span>OK</span> {currentRole?.company || "Macquarie Cloud Services"} / production</p>
+              <p className="deploy-success"><span>ROLE</span> {currentRole?.company || "Macquarie Cloud Services"} / current</p>
             </div>
           </div>
         </section>
@@ -375,7 +331,12 @@ function App() {
                       onClick={() => setExpandedProject(isExpanded ? null : index)}
                     >
                       <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="project-title">{project.title}</span>
+                      <span className="project-heading-copy">
+                        <span className="project-title">{project.title}</span>
+                        <span className="project-outcome">
+                          {projectOutcomes[project.title] || project.description}
+                        </span>
+                      </span>
                       <span className="project-year">{project.startDate}</span>
                       <span className="project-toggle" aria-hidden="true">{isExpanded ? "−" : "+"}</span>
                     </button>
@@ -393,7 +354,7 @@ function App() {
                           src={assetUrl(imagePath)}
                           srcSet={responsiveImageSources(imagePath)}
                           sizes="(max-width: 680px) 88vw, (max-width: 900px) 72vw, 720px"
-                          alt={`${project.title} interface ${imageIndex + 1}`}
+                          alt={projectImageAlt(project.title, imagePath, imageIndex)}
                           loading="lazy"
                           width="1600"
                           height="900"
@@ -468,13 +429,13 @@ function App() {
         <section className="contact">
           <p>Have a system to build, automate, or untangle?</p>
           <h2>Let’s ship something<br />that holds up.</h2>
-          <button
+          <a
             className="contact-link"
-            type="button"
-            onClick={copyEmail}
+            href={`mailto:${email}`}
+            aria-label={`Email Kien Dolorfo at ${email}`}
           >
-            {emailCopied ? "Email address copied" : email} <Arrow diagonal />
-          </button>
+            {email} <Arrow diagonal />
+          </a>
           <a
             className="contact-link contact-social-link"
             href="https://www.linkedin.com/in/kien-dolorfo/"

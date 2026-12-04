@@ -31,6 +31,24 @@ const resumeData = {
     description: 'Project description',
     images: ['images/optimized/portfolio/worky/workyHome.jpg'],
     technologies: [{ name: 'PHP' }],
+  }, {
+    title: 'Alphera ERP',
+    startDate: '2019',
+    description: 'Project description',
+    images: ['images/optimized/portfolio/alphera/alpheraFront.jpg'],
+    technologies: [{ name: 'CodeIgniter' }],
+  }, {
+    title: 'Samsung Free',
+    startDate: '2022',
+    description: 'Project description',
+    images: ['images/optimized/portfolio/samsung/SamsungFreeApp.jpg'],
+    technologies: [{ name: 'AWS' }],
+  }, {
+    title: 'Samsung Cloud',
+    startDate: '2023',
+    description: 'Project description',
+    images: ['images/optimized/portfolio/samsung/SamsungCloud.jpg'],
+    technologies: [{ name: 'AWS' }, { name: 'Grafana' }],
   }],
   experience: [{
     company: 'Springboard Philippines',
@@ -110,6 +128,14 @@ it('makes expanded project galleries keyboard-scrollable', async () => {
   const galleryImage = gallery.querySelector('img');
   expect(galleryImage).toHaveAttribute('srcset');
   expect(galleryImage).toHaveAttribute('sizes');
+  expect(galleryImage).toHaveAttribute('alt', 'Worky Philippines — home and job discovery');
+});
+
+it('shows Samsung Cloud as the default project and surfaces its outcome', async () => {
+  render(<App />);
+
+  expect(await screen.findByText('Service monitoring and infrastructure security automation')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Samsung Cloud/ })).toHaveAttribute('aria-expanded', 'true');
 });
 
 it('keeps resume data visible when profile data fails', async () => {
@@ -149,13 +175,9 @@ it('closes the mobile menu with Escape and restores focus', async () => {
   expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
 });
 
-it('copies the email address from the primary email action', async () => {
-  const writeText = vi.fn(() => Promise.resolve());
-  vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
-
+it('opens the primary email action in a mail client', async () => {
   render(<App />);
-  fireEvent.click(await screen.findByRole('button', { name: /Email me/ }));
-
-  expect(writeText).toHaveBeenCalledWith('kiendolorfo@gmail.com');
-  expect(await screen.findByRole('status')).toHaveTextContent('Email address copied');
+  const emailLinks = await screen.findAllByRole('link', { name: /Email Kien Dolorfo at kiendolorfo@gmail.com/ });
+  const emailLink = emailLinks[0];
+  expect(emailLink).toHaveAttribute('href', 'mailto:kiendolorfo@gmail.com');
 });
