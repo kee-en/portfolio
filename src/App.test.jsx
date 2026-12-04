@@ -83,3 +83,26 @@ it('keeps resume data visible when profile data fails', async () => {
   expect((await screen.findAllByText('Springboard Philippines'))).not.toHaveLength(0);
   expect(await screen.findByRole('alert')).toHaveTextContent('portfolio_shared_data.json (503)');
 });
+
+it('closes the mobile menu with Escape and restores focus', async () => {
+  render(<App />);
+  const menuButton = screen.getByRole('button', { name: 'Menu' });
+
+  fireEvent.click(menuButton);
+  expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+
+  fireEvent.keyDown(window, { key: 'Escape' });
+  expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
+});
+
+it('copies the email address from the primary email action', async () => {
+  const writeText = vi.fn(() => Promise.resolve());
+  vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+
+  render(<App />);
+  fireEvent.click(await screen.findByRole('button', { name: /Email me/ }));
+
+  expect(writeText).toHaveBeenCalledWith('kiendolorfo@gmail.com');
+  expect(await screen.findByRole('status')).toHaveTextContent('Email address copied');
+});
