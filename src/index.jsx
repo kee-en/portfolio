@@ -1,10 +1,9 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import './index.scss';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { HelmetProvider } from 'react-helmet-async';
 
 /* GLOBAL VARIABLES */
 
@@ -13,10 +12,5 @@ window.$secondaryLanguage = 'pl';
 window.$primaryLanguageIconId = 'primary-lang-icon';
 window.$secondaryLanguageIconId = 'secondary-lang-icon';
 
-ReactDOM.render(
-    <HelmetProvider>
-        <App />
-    </HelmetProvider>,
-    document.getElementById('root')
-);
-serviceWorker.register();
+createRoot(document.getElementById('root')).render(<App />);
+serviceWorker.unregister();

@@ -1,6 +1,4 @@
 import React, { Component } from "react";
-import { Helmet } from "react-helmet-async";
-import $ from "jquery";
 import "./App.scss";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -37,10 +35,10 @@ class App extends Component {
         : window.$primaryLanguageIconId;
     document
       .getElementById(oppositeLangIconId)
-      .removeAttribute("filter", "brightness(40%)");
+      ?.removeAttribute("filter");
     document
       .getElementById(pickedLangIconId)
-      .setAttribute("filter", "brightness(40%)");
+      ?.setAttribute("filter", "brightness(40%)");
   }
 
   componentDidMount() {
@@ -52,31 +50,25 @@ class App extends Component {
   }
 
   loadResumeFromPath(path) {
-    $.ajax({
-      url: path,
-      dataType: "json",
-      cache: false,
-      success: function (data) {
-        this.setState({ resumeData: data });
-      }.bind(this),
-      error: function (xhr, status, err) {
-        alert(err);
-      },
-    });
+    this.loadJson(path)
+      .then(data => this.setState({ resumeData: data }))
+      .catch(error => alert(error.message));
   }
 
   loadSharedData() {
-    $.ajax({
-      url: `portfolio_shared_data.json`,
-      dataType: "json",
-      cache: false,
-      success: function (data) {
-        this.setState({ sharedData: data });
-        document.title = `${this.state.sharedData.basic_info.name}`;
-      }.bind(this),
-      error: function (xhr, status, err) {
-        alert(err);
-      },
+    this.loadJson("portfolio_shared_data.json")
+      .then(data => this.setState({ sharedData: data }, () => {
+        document.title = data.basic_info.name;
+      }))
+      .catch(error => alert(error.message));
+  }
+
+  loadJson(path) {
+    return fetch(new URL(path, document.baseURI)).then(response => {
+      if (!response.ok) {
+        throw new Error(`Unable to load ${path} (${response.status})`);
+      }
+      return response.json();
     });
   }
 
@@ -85,7 +77,10 @@ class App extends Component {
     const resume = this.state.resumeData.basic_info || {};
     const siteName = shared.name || "Kien Dolorfo";
     const description = resume.description || shared.description || 'Kien Dolorfo - Devops and Software Engineer';
-    const image = `${process.env.PUBLIC_URL}/images/${shared.image || 'ProfilePic.png'}`;
+    const image = new URL(
+      `images/${shared.image || 'ProfilePic.png'}`,
+      document.baseURI
+    ).href;
     const url = typeof window !== 'undefined' ? window.location.href : '';
 
     const sameAs = (shared.social || []).map(s => s.url);
@@ -103,21 +98,19 @@ class App extends Component {
 
     return (
       <div>
-        <Helmet>
-          <title>{siteName}</title>
-          <meta name="description" content={description} />
-          <link rel="canonical" href={url} />
-          <meta property="og:title" content={siteName} />
-          <meta property="og:description" content={description} />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content={url} />
-          <meta property="og:image" content={image} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={siteName} />
-          <meta name="twitter:description" content={description} />
-          <meta name="twitter:image" content={image} />
-          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        </Helmet>
+        <title>{siteName}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={siteName} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={image} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={siteName} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         
         <Header sharedData={this.state.sharedData.basic_info} />
         <div className="col-md-12 mx-auto text-center language">
