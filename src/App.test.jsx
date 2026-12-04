@@ -73,9 +73,17 @@ it('preserves shared skills and role technologies', async () => {
 
 it('renders the LinkedIn profile link', async () => {
   render(<App />);
-  const linkedIn = await screen.findByRole('link', { name: 'LinkedIn' });
-  expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/kien-dolorfo/');
-  expect(linkedIn).toHaveAttribute('rel', 'noreferrer');
+  const linkedIn = await screen.findAllByRole('link', { name: 'LinkedIn' });
+  const linkedInLink = linkedIn[0];
+  expect(linkedInLink).toHaveAttribute('href', 'https://www.linkedin.com/in/kien-dolorfo/');
+  expect(linkedInLink).toHaveAttribute('rel', 'noreferrer');
+});
+
+it('shows LinkedIn in the contact section', async () => {
+  render(<App />);
+  const linkedIn = await screen.findAllByRole('link', { name: 'LinkedIn' });
+  const contactLink = linkedIn.find(link => link.classList.contains('contact-social-link'));
+  expect(contactLink).toBeInTheDocument();
 });
 
 it('announces portfolio loading and then clears the loading state', async () => {

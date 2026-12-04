@@ -464,6 +464,14 @@ function App() {
           >
             {emailCopied ? "Email address copied" : email} <Arrow diagonal />
           </button>
+          <a
+            className="contact-link contact-social-link"
+            href="https://www.linkedin.com/in/kien-dolorfo/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn <Arrow diagonal />
+          </a>
         </section>
       </main>
 
