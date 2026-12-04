@@ -4,13 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@rcaferati/react-awesome-slider": "^5.0.2",
-    "bootstrap": "^5.3.8",
     "react": "^19.3.1",
-    "react-bootstrap": "^2.10.10",
-    "react-dom": "^19.3.1",
-    "react-switch": "^7.1.0",
-    "react-vertical-timeline-component": "^4.0.0"
+    "react-dom": "^19.3.1"
   },
   "scripts": {
     "start": "vite",
@@ -40,8 +35,6 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.1",
-    "@iconify/icons-logos": "^1.2.36",
-    "@iconify/react": "^6.0.4",
     "gh-pages": "^6.3.0",
     "jsdom": "^31.0.1",
     "sass": "^1.97.3",
