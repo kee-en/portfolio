@@ -1,172 +1,352 @@
-import React, { Component } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./App.scss";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
 
-class App extends Component {
+const email = "kiendolorfo@gmail.com";
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      foo: "bar",
-      resumeData: {},
-      sharedData: {},
-    };
+const skillGroupRules = [
+  {
+    label: "Backend",
+    matches: ["php", "python", "codeigniter", "django", "django rest", "nodejs"],
+  },
+  {
+    label: "Cloud & delivery",
+    matches: ["azure", "aws", "docker", "kubernetes", "terraform", "github actions", "jenkins", "ansible", "podman", "git", "github"],
+  },
+  {
+    label: "Data & systems",
+    matches: ["mariadb/mysql", "postgresql", "linux", "redis", "grafana", "apache", "nginx", "bash", "ssh"],
+  },
+  {
+    label: "Interfaces",
+    matches: ["javascript", "jquery", "html5", "css3", "reactjs", "angularjs"],
+  },
+];
+
+function buildSkillGroups(skills = []) {
+  const normalizedSkills = skills.map(skill => skill.name);
+  const assigned = new Set();
+  const groups = skillGroupRules.map(group => {
+    const items = normalizedSkills.filter(name => group.matches.includes(name.toLowerCase()));
+    items.forEach(name => assigned.add(name));
+    return { label: group.label, items };
+  }).filter(group => group.items.length);
+  const remaining = normalizedSkills.filter(name => !assigned.has(name));
+
+  if (remaining.length) {
+    groups.push({ label: "Additional tools", items: remaining });
   }
 
-  applyPickedLanguage(pickedLanguage, oppositeLangIconId) {
-    this.swapCurrentlyActiveLanguage(oppositeLangIconId);
-    document.documentElement.lang = pickedLanguage;
-    var resumePath =
-      document.documentElement.lang === window.$primaryLanguage
-        ? `res_primaryLanguage.json`
-        : `res_secondaryLanguage.json`;
-    this.loadResumeFromPath(resumePath);
-  }
+  return groups;
+}
 
-  swapCurrentlyActiveLanguage(oppositeLangIconId) {
-    var pickedLangIconId =
-      oppositeLangIconId === window.$primaryLanguageIconId
-        ? window.$secondaryLanguageIconId
-        : window.$primaryLanguageIconId;
-    document
-      .getElementById(oppositeLangIconId)
-      ?.removeAttribute("filter");
-    document
-      .getElementById(pickedLangIconId)
-      ?.setAttribute("filter", "brightness(40%)");
-  }
+function assetUrl(path) {
+  return new URL(path.replace(/^\//, ""), document.baseURI).href;
+}
 
-  componentDidMount() {
-    this.loadSharedData();
-    this.applyPickedLanguage(
-      window.$primaryLanguage,
-      window.$secondaryLanguageIconId
-    );
-  }
+function Arrow({ diagonal = false }) {
+  return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
+}
 
-  loadResumeFromPath(path) {
-    this.loadJson(path)
-      .then(data => this.setState({ resumeData: data }))
-      .catch(error => alert(error.message));
-  }
+function App() {
+  const [sharedData, setSharedData] = useState(null);
+  const [resumeData, setResumeData] = useState(null);
+  const [expandedProject, setExpandedProject] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [loadError, setLoadError] = useState("");
 
-  loadSharedData() {
-    this.loadJson("portfolio_shared_data.json")
-      .then(data => this.setState({ sharedData: data }, () => {
-        document.title = data.basic_info.name;
-      }))
-      .catch(error => alert(error.message));
-  }
-
-  loadJson(path) {
-    return fetch(new URL(path, document.baseURI)).then(response => {
+  useEffect(() => {
+    const loadJson = async path => {
+      const response = await fetch(assetUrl(path));
       if (!response.ok) {
         throw new Error(`Unable to load ${path} (${response.status})`);
       }
       return response.json();
-    });
-  }
-
-  render() {
-    const shared = this.state.sharedData.basic_info || {};
-    const resume = this.state.resumeData.basic_info || {};
-    const siteName = shared.name || "Kien Dolorfo";
-    const description = resume.description || shared.description || 'Kien Dolorfo - Devops and Software Engineer';
-    const image = new URL(
-      `images/${shared.image || 'ProfilePic.png'}`,
-      document.baseURI
-    ).href;
-    const url = typeof window !== 'undefined' ? window.location.href : '';
-
-    const sameAs = (shared.social || []).map(s => s.url);
-
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": siteName,
-      "url": url,
-      "image": image,
-      "jobTitle": "DevOps and Software Engineer",
-      "description": description,
-      "sameAs": sameAs
     };
 
-    return (
-      <div>
-        <title>{siteName}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={siteName} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={url} />
-        <meta property="og:image" content={image} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={siteName} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={image} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        
-        <Header sharedData={this.state.sharedData.basic_info} />
-        <div className="col-md-12 mx-auto text-center language">
-          <div
-            onClick={() =>
-              this.applyPickedLanguage(
-                window.$primaryLanguage,
-                window.$secondaryLanguageIconId
-              )
-            }
-            style={{ display: "none" }}
-          >
-            <span
-              className="iconify language-icon mr-5"
-              data-icon="twemoji-flag-for-flag-united-kingdom"
-              data-inline="false"
-              id={window.$primaryLanguageIconId}
-            ></span>
-          </div>
-          <div
-            onClick={() =>
-              this.applyPickedLanguage(
-                window.$secondaryLanguage,
-                window.$primaryLanguageIconId
-              )
-            }
-            style={{ display: "none" }}
-          >
-            <span
-              className="iconify language-icon"
-              data-icon="twemoji-flag-for-flag-poland"
-              data-inline="false"
-              id={window.$secondaryLanguageIconId}
-            ></span>
-          </div>
+    Promise.allSettled([
+      loadJson("portfolio_shared_data.json"),
+      loadJson("res_primaryLanguage.json"),
+    ])
+      .then(([sharedResult, resumeResult]) => {
+        if (sharedResult.status === "fulfilled") {
+          setSharedData(sharedResult.value);
+          document.title = `${sharedResult.value.basic_info.name} — DevOps, Software & AI Engineer`;
+        }
+
+        if (resumeResult.status === "fulfilled") {
+          setResumeData(resumeResult.value);
+        }
+
+        const errors = [sharedResult, resumeResult]
+          .filter(result => result.status === "rejected")
+          .map(result => result.reason.message);
+
+        if (errors.length) {
+          setLoadError(errors.join(" "));
+        }
+      });
+  }, []);
+
+  const profile = sharedData?.basic_info ?? {};
+  const resume = resumeData?.basic_info ?? {};
+  const projects = resumeData?.projects ?? [];
+  const experience = resumeData?.experience ?? [];
+  const image = assetUrl(`images/${profile.image || "ProfilePic.png"}`);
+  const siteName = profile.name || "Kien Dolorfo";
+  const description = resume.description || "DevOps, Software and AI Engineer building reliable cloud systems and useful products.";
+  const sameAs = profile.social?.map(item => item.url) ?? [];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteName,
+    url: window.location.href,
+    image,
+    jobTitle: "DevOps, Software and AI Engineer",
+    description,
+    sameAs,
+  };
+
+  const currentRole = useMemo(
+    () => experience.find(item => item.years?.toLowerCase().includes("present")),
+    [experience]
+  );
+  const skillGroups = useMemo(
+    () => buildSkillGroups(sharedData?.skills?.icons),
+    [sharedData]
+  );
+
+  return (
+    <>
+      <title>{siteName} — DevOps, Software & AI Engineer</title>
+      <meta name="description" content={description} />
+      <meta property="og:title" content={`${siteName} — DevOps, Software & AI Engineer`} />
+      <meta property="og:description" content={description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={window.location.href} />
+      <meta property="og:image" content={image} />
+      <link rel="canonical" href={window.location.href} />
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+
+      <a className="skip-link" href="#main">Skip to content</a>
+
+      <nav className="site-nav" aria-label="Primary navigation">
+        <a className="wordmark" href="#top" onClick={() => setMenuOpen(false)}>
+          KD<span>.</span>
+        </a>
+        <button
+          className="menu-button"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen(value => !value)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+        <div id="nav-links" className={`nav-links ${menuOpen ? "is-open" : ""}`}>
+          <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
+          <a className="nav-contact" href={`mailto:${email}`} onClick={() => setMenuOpen(false)}>
+            Start a conversation <Arrow diagonal />
+          </a>
         </div>
-        <About
-          resumeBasicInfo={this.state.resumeData.basic_info}
-          sharedBasicInfo={this.state.sharedData.basic_info}
-        />
-        <Projects
-          resumeProjects={this.state.resumeData.projects}
-          resumeBasicInfo={this.state.resumeData.basic_info}
-        />
-        <Skills
-          sharedSkills={this.state.sharedData.skills}
-          resumeBasicInfo={this.state.resumeData.basic_info}
-        />
-        <Experience
-          resumeExperience={this.state.resumeData.experience}
-          resumeBasicInfo={this.state.resumeData.basic_info}
-        />
-        <Footer sharedBasicInfo={this.state.sharedData.basic_info} />
-      </div>
-    );
-  }
+      </nav>
+
+      <main id="main">
+        <section className="hero" id="top">
+          <div className="hero-copy">
+            <p className="status-line"><span /> Available for the right problems</p>
+            <h1>Kien<br />Dolorfo</h1>
+            <p className="hero-role">DevOps, Software &amp; AI Engineer</p>
+            <p className="hero-intro">
+              I build the systems behind useful products—from APIs and databases
+              to cloud automation, observability, and delivery pipelines.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#work">Explore selected work <Arrow /></a>
+              <a className="text-link" href={`mailto:${email}`}>Email me <Arrow diagonal /></a>
+            </div>
+          </div>
+
+          <div className="hero-visual" aria-label="Profile and current status">
+            <div className="portrait-frame">
+              <img src={image} alt="Kien Dolorfo" />
+              <span className="portrait-mark">ENGINEERING<br />FOR THE LONG RUN</span>
+            </div>
+            <div className="deploy-log">
+              <div className="deploy-log-head">
+                <span>current-status.log</span>
+                <span className="live-indicator">LIVE</span>
+              </div>
+              <p><span>01</span> build reliable systems</p>
+              <p><span>02</span> automate the repeatable</p>
+              <p><span>03</span> observe what matters</p>
+              <p className="deploy-success"><span>OK</span> {currentRole?.company || "Macquarie Cloud Services"} / production</p>
+            </div>
+          </div>
+        </section>
+
+        {loadError ? (
+          <div className="load-error" role="alert">
+            <strong>Portfolio data could not be loaded.</strong>
+            <span>{loadError}</span>
+          </div>
+        ) : null}
+
+        <section className="about section-rule" id="about">
+          <div className="section-heading">
+            <span className="section-index">About / 001</span>
+            <h2>Engineering that connects<br />code to operations.</h2>
+          </div>
+          <div className="about-grid">
+            <div className="about-statement">
+              <p>{description}</p>
+            </div>
+            <div className="about-notes">
+              <div>
+                <span>Now</span>
+                <p>Azure automation and software engineering at Macquarie Cloud Services.</p>
+              </div>
+              <div>
+                <span>Previously</span>
+                <p>Cloud operations and DevOps at Samsung R&amp;D Philippines.</p>
+              </div>
+              <div>
+                <span>Working style</span>
+                <p>Pragmatic, observable, maintainable, and designed for the people on call after launch.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="work section-rule" id="work">
+          <div className="section-heading section-heading-split">
+            <div>
+              <span className="section-index">Selected work / 002</span>
+              <h2>From feature requests<br />to running infrastructure.</h2>
+            </div>
+            <p>Four projects spanning product development, cloud platforms, monitoring, and automation.</p>
+          </div>
+
+          <div className="project-list">
+            {projects.map((project, index) => {
+              const isExpanded = expandedProject === index;
+              return (
+                <article className={`project ${isExpanded ? "is-expanded" : ""}`} key={project.title}>
+                  <button
+                    className="project-summary"
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`project-${index}`}
+                    onClick={() => setExpandedProject(isExpanded ? null : index)}
+                  >
+                    <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="project-title">{project.title}</span>
+                    <span className="project-year">{project.startDate}</span>
+                    <span className="project-toggle" aria-hidden="true">{isExpanded ? "−" : "+"}</span>
+                  </button>
+                  <div className="project-detail" id={`project-${index}`} hidden={!isExpanded}>
+                    <div
+                      className="project-media"
+                      role="region"
+                      aria-label={`${project.title} screenshots; use arrow keys to scroll`}
+                      tabIndex={0}
+                    >
+                      {project.images?.map((imagePath, imageIndex) => (
+                        <img
+                          key={imagePath}
+                          src={assetUrl(imagePath)}
+                          alt={`${project.title} interface ${imageIndex + 1}`}
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                    <div className="project-copy">
+                      <p>{project.description}</p>
+                      <div className="project-tags">
+                        {project.technologies?.map(technology => (
+                          <span key={technology.name}>{technology.name}</span>
+                        ))}
+                      </div>
+                      {project.url ? (
+                        <a href={project.url} target="_blank" rel="noreferrer">
+                          Visit project <Arrow diagonal />
+                        </a>
+                      ) : <span className="private-project">Private client platform</span>}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="stack section-rule" id="stack">
+          <div className="section-heading section-heading-split">
+            <div>
+              <span className="section-index">Stack inventory / 003</span>
+              <h2>Tools are choices.<br />Outcomes are the point.</h2>
+            </div>
+            <p>I work across the product and platform boundary, choosing technology to fit the operating environment.</p>
+          </div>
+          <div className="stack-table">
+            {skillGroups.map(group => (
+              <div className="stack-row" key={group.label}>
+                <h3>{group.label}</h3>
+                <div>{group.items.map(item => <span key={item}>{item}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="experience section-rule" id="experience">
+          <div className="section-heading">
+            <span className="section-index">Experience / 004</span>
+            <h2>A career built across<br />the software lifecycle.</h2>
+          </div>
+          <div className="experience-list">
+            {[...experience].reverse().map((role, index) => (
+              <article className="experience-row" key={`${role.company}-${role.years}`}>
+                <div className="experience-time">
+                  <span>{role.years}</span>
+                  {index === 0 ? <span className="now-label">CURRENT</span> : null}
+                </div>
+                <div>
+                  <h3>{role.title}</h3>
+                  <p>{role.company}</p>
+                </div>
+                <div className="experience-tech">
+                  {[...new Set([...(role.mainTech ?? []), ...(role.technologies ?? [])])].map(item => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="contact">
+          <p>Have a system to build, automate, or untangle?</p>
+          <h2>Let’s ship something<br />that holds up.</h2>
+          <a className="contact-link" href={`mailto:${email}`}>
+            {email} <Arrow diagonal />
+          </a>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} {siteName}</span>
+        <div>
+          {profile.social?.map(item => (
+            <a key={item.name} href={item.url} target="_blank" rel="noreferrer">
+              {item.name}
+            </a>
+          ))}
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
+  );
 }
 
 export default App;
