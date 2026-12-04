@@ -57,6 +57,7 @@ function App() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [emailCopyStatus, setEmailCopyStatus] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
   const emailResetTimerRef = useRef(null);
 
   const copyEmail = async () => {
@@ -125,8 +126,10 @@ function App() {
 
   useEffect(() => {
     setLoadError("");
+    setIsLoading(true);
+    const controller = new AbortController();
     const loadJson = async path => {
-      const response = await fetch(assetUrl(path));
+      const response = await fetch(assetUrl(path), { signal: controller.signal });
       if (!response.ok) {
         throw new Error(`Unable to load ${path} (${response.status})`);
       }
@@ -154,7 +157,9 @@ function App() {
         if (errors.length) {
           setLoadError(errors.join(" "));
         }
+        setIsLoading(false);
       });
+    return () => controller.abort();
   }, [loadAttempt]);
 
   const profile = sharedData?.basic_info ?? {};
@@ -288,6 +293,11 @@ function App() {
             <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
               Try loading again
             </button>
+          </div>
+        ) : null}
+        {isLoading ? (
+          <div className="load-status" role="status" aria-live="polite">
+            Loading portfolio details…
           </div>
         ) : null}
 

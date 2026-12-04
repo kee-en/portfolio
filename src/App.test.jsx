@@ -68,6 +68,13 @@ it('preserves shared skills and role technologies', async () => {
   expect(await screen.findAllByText('Jira')).not.toHaveLength(0);
 });
 
+it('announces portfolio loading and then clears the loading state', async () => {
+  render(<App />);
+  expect(screen.getByText('Loading portfolio details…')).toBeInTheDocument();
+  expect(await screen.findByText('Bash')).toBeInTheDocument();
+  expect(screen.queryByText('Loading portfolio details…')).not.toBeInTheDocument();
+});
+
 it('prioritizes the above-fold portrait', async () => {
   render(<App />);
   const portrait = await screen.findByRole('img', { name: 'Kien Dolorfo' });
