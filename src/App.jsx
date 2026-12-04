@@ -53,7 +53,7 @@ function App() {
       .then(([shared, resume]) => {
         setSharedData(shared);
         setResumeData(resume);
-        document.title = `${shared.basic_info.name} — DevOps & Software Engineer`;
+        document.title = `${shared.basic_info.name} — DevOps, Software & AI Engineer`;
       })
       .catch(error => setLoadError(error.message));
   }, []);
@@ -64,7 +64,7 @@ function App() {
   const experience = resumeData?.experience ?? [];
   const image = assetUrl(`images/${profile.image || "ProfilePic.png"}`);
   const siteName = profile.name || "Kien Dolorfo";
-  const description = resume.description || "DevOps and Software Engineer building reliable cloud systems and useful products.";
+  const description = resume.description || "DevOps, Software and AI Engineer building reliable cloud systems and useful products.";
   const sameAs = profile.social?.map(item => item.url) ?? [];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,7 +72,7 @@ function App() {
     name: siteName,
     url: window.location.href,
     image,
-    jobTitle: "DevOps and Software Engineer",
+    jobTitle: "DevOps, Software and AI Engineer",
     description,
     sameAs,
   };
@@ -84,9 +84,9 @@ function App() {
 
   return (
     <>
-      <title>{siteName} — DevOps & Software Engineer</title>
+      <title>{siteName} — DevOps, Software & AI Engineer</title>
       <meta name="description" content={description} />
-      <meta property="og:title" content={`${siteName} — DevOps & Software Engineer`} />
+      <meta property="og:title" content={`${siteName} — DevOps, Software & AI Engineer`} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={window.location.href} />
@@ -124,7 +124,7 @@ function App() {
           <div className="hero-copy">
             <p className="status-line"><span /> Available for the right problems</p>
             <h1>Kien<br />Dolorfo</h1>
-            <p className="hero-role">DevOps &amp; Software Engineer</p>
+            <p className="hero-role">DevOps, Software &amp; AI Engineer</p>
             <p className="hero-intro">
               I build the systems behind useful products—from APIs and databases
               to cloud automation, observability, and delivery pipelines.
