@@ -15,10 +15,10 @@
         "startDate": "2020",
         "description": "The most expanded website I had opportunity to work with. I've learned many technologies. Website handles all job applying processess and allow to score/grade your personal to match you in a perfect job.",
         "images": [
-          "images/portfolio/worky/workyHome.png",
-          "images/portfolio/worky/workyList.png",
-          "images/portfolio/worky/workySignup.png",
-          "images/portfolio/worky/workyLogin.png"
+          "images/optimized/portfolio/worky/workyHome.jpg",
+          "images/optimized/portfolio/worky/workyList.jpg",
+          "images/optimized/portfolio/worky/workySignup.jpg",
+          "images/optimized/portfolio/worky/workyLogin.jpg"
         ],
         "url": "https://worky.ph",
         "technologies": [
@@ -53,8 +53,8 @@
         "startDate": "2019",
         "description": "It's a web application that allows them to manage their hiring process and process of their marine employees.",
         "images": [
-          "images/portfolio/alphera/alpheraFront.png",
-          "images/portfolio/alphera/alpheraForm.png"
+          "images/optimized/portfolio/alphera/alpheraFront.jpg",
+          "images/optimized/portfolio/alphera/alpheraForm.jpg"
         ],
         "url": "",
         "technologies": [
@@ -89,9 +89,9 @@
         "startDate": "2022",
         "description": "My currently working project as a Dev Ops Engineer in Samsung Philippines. Samsung Free is your go-to destination to immediately dive into the premium content that matters to you, at no cost. It’s your curated entertainment center where you can seamlessly read breaking news, listen to top-rated podcasts, watch free TV and play games instant.",
         "images": [
-          "images/portfolio/samsung/SamsungFreeApp.png",
-          "images/portfolio/samsung/SamsungFreeApp2.jpg",
-          "images/portfolio/samsung/SamsungFreeApp3.png"
+          "images/optimized/portfolio/samsung/SamsungFreeApp.jpg",
+          "images/optimized/portfolio/samsung/SamsungFreeApp2.jpg",
+          "images/optimized/portfolio/samsung/SamsungFreeApp3.jpg"
         ],
         "url": "https://www.samsung.com/us/apps/samsung-free/",
         "technologies": [
@@ -122,8 +122,8 @@
         "startDate": "2023",
         "description": "My Second Project as a DevOps in Samsung Research Philippines, mainly doing a new solution to gather and monitor the services and create a automation to have a security on the services and infrastructure that we use.",
         "images": [
-          "images/portfolio/samsung/SamsungCloud.png",
-          "images/portfolio/samsung/SamsungCloud2.png"
+          "images/optimized/portfolio/samsung/SamsungCloud.jpg",
+          "images/optimized/portfolio/samsung/SamsungCloud2.jpg"
         ],
         "url": "https://www.samsung.com/us/support/owners/app/samsung-cloud",
         "technologies": [
