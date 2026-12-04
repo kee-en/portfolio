@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.scss";
 
 const email = "kiendolorfo@gmail.com";
@@ -53,6 +53,61 @@ function App() {
   const [expandedProject, setExpandedProject] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loadError, setLoadError] = useState("");
+  const menuButtonRef = useRef(null);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = () => {
+    const textLink = document.querySelector(".text-link");
+    const navContact = document.querySelector(".nav-contact");
+    const contactLink = document.querySelector(".contact-link");
+    const status = document.querySelector(".email-action-status");
+
+    if (textLink) textLink.textContent = "Email copied ↗";
+    if (navContact) navContact.textContent = "Email copied ↗";
+    if (contactLink) contactLink.textContent = "Email address copied";
+    if (status) status.textContent = "Email address copied";
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = email;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      if (typeof document.execCommand === "function") {
+        document.execCommand("copy");
+      }
+      textarea.remove();
+    } catch {
+      // Clipboard APIs are unavailable in some embedded browsers.
+    }
+
+    setEmailCopied(true);
+    window.setTimeout(() => {
+      setEmailCopied(false);
+      if (textLink) textLink.textContent = "Email me ↗";
+      if (navContact) navContact.textContent = "Start a conversation ↗";
+      if (contactLink) contactLink.textContent = `${email} ↗`;
+      if (status) status.textContent = "";
+    }, 2400);
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const closeMenu = event => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", closeMenu);
+    return () => window.removeEventListener("keydown", closeMenu);
+  }, [menuOpen]);
 
   useEffect(() => {
     const loadJson = async path => {
@@ -91,7 +146,7 @@ function App() {
   const resume = resumeData?.basic_info ?? {};
   const projects = resumeData?.projects ?? [];
   const experience = resumeData?.experience ?? [];
-  const image = assetUrl(`images/${profile.image || "ProfilePic.png"}`);
+  const image = assetUrl(`images/${profile.image || "ProfilePic.jpg"}`);
   const siteName = profile.name || "Kien Dolorfo";
   const description = resume.description || "DevOps, Software and AI Engineer building reliable cloud systems and useful products.";
   const sameAs = profile.social?.map(item => item.url) ?? [];
@@ -136,6 +191,7 @@ function App() {
         <button
           className="menu-button"
           type="button"
+          ref={menuButtonRef}
           aria-expanded={menuOpen}
           aria-controls="nav-links"
           onClick={() => setMenuOpen(value => !value)}
@@ -146,9 +202,16 @@ function App() {
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
-          <a className="nav-contact" href={`mailto:${email}`} onClick={() => setMenuOpen(false)}>
-            Start a conversation <Arrow diagonal />
-          </a>
+          <button
+            className="nav-contact"
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              copyEmail();
+            }}
+          >
+            {emailCopied ? "Email copied" : "Start a conversation"} <Arrow diagonal />
+          </button>
         </div>
       </nav>
 
@@ -164,13 +227,23 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="button button-dark" href="#work">Explore selected work <Arrow /></a>
-              <a className="text-link" href={`mailto:${email}`}>Email me <Arrow diagonal /></a>
+              <button
+                className="text-link"
+                type="button"
+                onClick={copyEmail}
+                aria-describedby="email-action-status"
+              >
+                {emailCopied ? "Email copied" : "Email me"} <Arrow diagonal />
+              </button>
             </div>
+            <span id="email-action-status" className="email-action-status" role="status" aria-live="polite">
+              {emailCopied ? "Email address copied" : ""}
+            </span>
           </div>
 
           <div className="hero-visual" aria-label="Profile and current status">
             <div className="portrait-frame">
-              <img src={image} alt="Kien Dolorfo" />
+              <img src={image} alt="Kien Dolorfo" width="646" height="800" decoding="async" />
               <span className="portrait-mark">ENGINEERING<br />FOR THE LONG RUN</span>
             </div>
             <div className="deploy-log">
@@ -258,6 +331,9 @@ function App() {
                           src={assetUrl(imagePath)}
                           alt={`${project.title} interface ${imageIndex + 1}`}
                           loading="lazy"
+                          width="1600"
+                          height="900"
+                          decoding="async"
                         />
                       ))}
                     </div>
@@ -328,9 +404,13 @@ function App() {
         <section className="contact">
           <p>Have a system to build, automate, or untangle?</p>
           <h2>Let’s ship something<br />that holds up.</h2>
-          <a className="contact-link" href={`mailto:${email}`}>
-            {email} <Arrow diagonal />
-          </a>
+          <button
+            className="contact-link"
+            type="button"
+            onClick={copyEmail}
+          >
+            {emailCopied ? "Email address copied" : email} <Arrow diagonal />
+          </button>
         </section>
       </main>
 
