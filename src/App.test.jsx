@@ -68,6 +68,12 @@ it('preserves shared skills and role technologies', async () => {
   expect(await screen.findAllByText('Jira')).not.toHaveLength(0);
 });
 
+it('prioritizes the above-fold portrait', async () => {
+  render(<App />);
+  const portrait = await screen.findByRole('img', { name: 'Kien Dolorfo' });
+  expect(portrait).toHaveAttribute('fetchpriority', 'high');
+});
+
 it('makes expanded project galleries keyboard-scrollable', async () => {
   render(<App />);
   fireEvent.click(await screen.findByRole('button', { name: /Worky Philippines/ }));

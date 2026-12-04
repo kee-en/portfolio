@@ -258,7 +258,14 @@ function App() {
 
           <div className="hero-visual" aria-label="Profile and current status">
             <div className="portrait-frame">
-              <img src={image} alt="Kien Dolorfo" width="646" height="800" decoding="async" />
+              <img
+                src={image}
+                alt="Kien Dolorfo"
+                width="646"
+                height="800"
+                decoding="async"
+                fetchPriority="high"
+              />
               <span className="portrait-mark">ENGINEERING<br />FOR THE LONG RUN</span>
             </div>
             <div className="deploy-log">
