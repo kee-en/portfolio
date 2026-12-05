@@ -28,3 +28,7 @@ To inspect the production build locally:
 ```sh
 npm run preview
 ```
+
+## Security
+
+Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
