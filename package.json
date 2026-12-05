@@ -35,16 +35,27 @@
     ]
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@microsoft/eslint-formatter-sarif": "^3.1.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^8.10.0",
+    "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "gh-pages": "^6.3.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "sass": "^1.97.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@microsoft/eslint-formatter-sarif": {
+      "eslint": "9.39.5",
+      "file-entry-cache": "11.1.5",
+      "flat-cache": "6.1.23",
+      "rimraf": "6.1.4",
+      "glob": "15.0.0"
+    }
   }
 }
