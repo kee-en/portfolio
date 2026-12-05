@@ -610,6 +610,15 @@ button {
   overflow-wrap: anywhere;
 }
 
+.project-copy > .project-evidence {
+  margin: 1.25rem 0 1.5rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;

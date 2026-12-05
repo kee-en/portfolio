@@ -121,6 +121,7 @@ it('prioritizes the above-fold portrait', async () => {
 it('makes expanded project galleries keyboard-scrollable', async () => {
   render(<App />);
   fireEvent.click(await screen.findByRole('button', { name: /Worky Philippines/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /Worky Philippines/ }));
 
   const gallery = screen.getByRole('region', { name: /Worky Philippines screenshots/ });
   expect(gallery).toHaveAttribute('tabindex', '0');
@@ -131,11 +132,18 @@ it('makes expanded project galleries keyboard-scrollable', async () => {
   expect(galleryImage).toHaveAttribute('alt', 'Worky Philippines — home and job discovery');
 });
 
-it('shows Samsung Cloud as the default project and surfaces its outcome', async () => {
+it('shows Worky as the default project and surfaces its outcome', async () => {
   render(<App />);
 
-  expect(await screen.findByText('Service monitoring and infrastructure security automation')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /Samsung Cloud/ })).toHaveAttribute('aria-expanded', 'true');
+  expect(await screen.findByText('Job applications with candidate scoring and matching')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Worky Philippines/ })).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('shows availability and the stack navigation link', async () => {
+  render(<App />);
+
+  expect(await screen.findByText(/Open to full-time and contract/)).toBeInTheDocument();
+  expect(screen.getAllByRole('link', { name: 'Stack' }).length).toBeGreaterThan(0);
 });
 
 it('keeps resume data visible when profile data fails', async () => {

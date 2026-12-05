@@ -29,6 +29,13 @@ const projectOutcomes = {
   "Samsung Cloud": "Service monitoring and infrastructure security automation",
 };
 
+const projectEvidence = {
+  "Worky Philippines": "Product scope: backend workflows, candidate scoring, and job matching",
+  "Alphera ERP": "Product scope: hiring workflows and marine workforce records",
+  "Samsung Free": "Platform scope: AWS delivery, Kubernetes operations, and release automation",
+  "Samsung Cloud": "Platform scope: service monitoring, Grafana visibility, and infrastructure security",
+};
+
 function buildSkillGroups(skills = []) {
   const normalizedSkills = skills.map(skill => skill.name);
   const groups = skillGroupRules.map(group => {
@@ -78,7 +85,7 @@ function projectImageAlt(projectTitle, imagePath, imageIndex) {
 function App() {
   const [sharedData, setSharedData] = useState(null);
   const [resumeData, setResumeData] = useState(null);
-  const [expandedProject, setExpandedProject] = useState(3);
+  const [expandedProject, setExpandedProject] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loadError, setLoadError] = useState("");
   const menuButtonRef = useRef(null);
@@ -206,6 +213,7 @@ function App() {
         </button>
         <div id="nav-links" className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+          <a href="#stack" onClick={() => setMenuOpen(false)}>Stack</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a
@@ -221,12 +229,12 @@ function App() {
       <main id="main" tabIndex={-1}>
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="status-line"><span /> Open to software, cloud, and DevOps work</p>
+            <p className="status-line"><span /> Open to full-time and contract · Software, cloud, and DevOps</p>
             <h1>Kien<br />Dolorfo</h1>
             <p className="hero-role">DevOps, Software &amp; AI Engineer</p>
             <p className="hero-intro">
-              I build the systems behind useful products—from APIs and databases
-              to cloud automation, observability, and delivery pipelines.
+              I build and operate reliable software—from APIs and databases
+              to cloud automation, observability, and delivery systems.
             </p>
             <div className="hero-actions">
               <a className="button button-dark" href="#work">Explore selected work <Arrow /></a>
@@ -364,6 +372,9 @@ function App() {
                     </div>
                     <div className="project-copy">
                       <p>{project.description}</p>
+                      <p className="project-evidence">
+                        {projectEvidence[project.title] || "Product scope: product delivery and platform operations"}
+                      </p>
                       <div className="project-tags">
                         {project.technologies?.map(technology => (
                           <span key={technology.name}>{technology.name}</span>
