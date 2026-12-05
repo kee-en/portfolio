@@ -7,11 +7,27 @@ module.exports = {
   extends: [
     'eslint:recommended',
   ],
+  plugins: [
+    'react',
+  ],
+  settings: {
+    react: {
+      version: 'detect',
+    },
+  },
   parserOptions: {
     ecmaVersion: 'latest',
     sourceType: 'module',
+    ecmaFeatures: {
+      jsx: true,
+    },
   },
+  ignorePatterns: [
+    'build/',
+    'node_modules/',
+  ],
   rules: {
-    // Add your custom rules here
+    'react/jsx-uses-vars': 'error',
+    'react/jsx-uses-react': 'off',
   },
 };
