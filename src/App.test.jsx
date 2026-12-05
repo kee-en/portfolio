@@ -6,7 +6,7 @@ const sharedData = {
   basic_info: {
     name: 'Portfolio',
     titles: [],
-    image: 'ProfilePic.png',
+    image: 'ProfilePic.jpg',
     social: [{
       name: 'LinkedIn',
       url: 'https://www.linkedin.com/in/kien-dolorfo/',
