@@ -189,3 +189,10 @@ it('opens the primary email action in a mail client', async () => {
   const emailLink = emailLinks[0];
   expect(emailLink).toHaveAttribute('href', 'mailto:kiendolorfo@gmail.com');
 });
+
+it('provides the updated resume as a download', async () => {
+  render(<App />);
+  const resumeLink = await screen.findByRole('link', { name: 'Download Kien Dolorfo resume' });
+  expect(resumeLink).toHaveAttribute('href', expect.stringContaining('Kien-Dolorfo-Resume-Updated.pdf'));
+  expect(resumeLink).toHaveAttribute('download');
+});

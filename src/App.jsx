@@ -240,6 +240,14 @@ function App() {
               <a className="button button-dark" href="#work">Explore selected work <Arrow /></a>
               <a
                 className="text-link"
+                href={assetUrl("Kien-Dolorfo-Resume-Updated.pdf")}
+                download
+                aria-label="Download Kien Dolorfo resume"
+              >
+                Download resume <Arrow diagonal />
+              </a>
+              <a
+                className="text-link"
                 href={`mailto:${email}`}
                 aria-label={`Email Kien Dolorfo at ${email}`}
               >
