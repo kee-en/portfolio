@@ -1,7 +1,7 @@
 {
     "basic_info": {
       "description_header": "Hi",
-      "description": "I'm Kien Dolorfo, a Software and DevOps Engineer building reliable cloud platforms and web products. At Macquarie Cloud Services, I develop Azure automation with Python, Django, and PostgreSQL. Previously at Samsung Research & Development Philippines, I worked across AWS infrastructure, Kubernetes, CI/CD, and observability, following earlier experience as a back-end developer with PHP, CodeIgniter, JavaScript, and MySQL.",
+      "description": "I'm Kien Dolorfo, a DevOps and AI Engineer with 8+ years of experience building backend systems, cloud infrastructure, CI/CD, and automated workflows across AWS and Azure. I work with Python, Kubernetes, infrastructure as code, observability, cloud security, and incident response, including agentic AI and alert-driven automation.",
       "section_name": {
         "about": "About me",
         "projects": "Projects",
@@ -172,7 +172,7 @@
       },
       {
         "company": "Samsung Research & Development Philippines",
-        "title": "DevOps Engineer",
+        "title": "Cloud Engineer & Architect",
         "years": "01.2022 - 07.2023",
         "mainTech": [
           "AWS",
@@ -192,7 +192,7 @@
       },
       {
         "company": "Macquarie Cloud Services (Macquarie Telecom Group)",
-        "title": "Azure Automation Engineer/Software Engineer",
+        "title": "DevOps Software Engineer",
         "years": "07.2023 - Present",
         "mainTech": [
           "Azure",
