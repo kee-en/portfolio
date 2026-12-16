@@ -1,0 +1,994 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 10765
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 20 Tf
+23. TL
+0.09 0.212 0.365 rg
+221.0399999999999636 803.8899999999999864 Td
+(KIEN DOLORFO) Tj
+ET
+BT
+/F2 9.6 Tf
+11.0399999999999991 TL
+0.122 0.306 0.475 rg
+125.2720000000000198 776.8899999999999864 Td
+(DEVOPS AI ENGINEER | CLOUD AI ENGINEER | FULL STACK AI ENGINEER) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+165.5079999999999245 760.4099999999999682 Td
+(Quezon City, Philippines  |  09657283167  |  kiendolorfo@gmail.com) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.02 0.388 0.757 rg
+136.2115000000000009 747.9700000000000273 Td
+(https://kee-en.github.io/portfolio/  |  linkedin.com/in/kien-dolorfo  |  github.com/kee-en) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 725.6599999999999682 Td
+(PROFESSIONAL SUMMARY) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 721.6599999999999682 m
+553.2799999999999727 721.6599999999999682 l
+S
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.133 g
+42. 710.6599999999999682 Td
+(DevOps Software Engineer with 8+ years of experience building backend systems, cloud infrastructure, CI/CD, and automated) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.133 g
+42. 698.6599999999999682 Td
+(workflows across AWS and Azure. Experienced in Python, Kubernetes, infrastructure as code, observability, cloud security,) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.133 g
+42. 686.6599999999999682 Td
+(ServiceNow integrations, and production incident response. Builds agentic AI and alert-driven automation that supports) Tj
+ET
+BT
+/F1 9.1 Tf
+10.4649999999999981 TL
+0.133 g
+42. 674.6599999999999682 Td
+(software delivery and IT operations, including AI document workflows and automated Sentry issue triage.) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 653.6599999999999682 Td
+(CORE SKILLS) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 649.6599999999999682 m
+553.2799999999999727 649.6599999999999682 l
+S
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 638.6599999999999682 Td
+(AI & Automation:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+112.9050000000000011 638.6599999999999682 Td
+( Agentic AI workflows, Claude Code subagents, MCP, Anthropic API, AI-assisted SDLC automation,) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 627.4600000000000364 Td
+(Python, Django, Jupyter) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 614.7599999999999909 Td
+(Cloud Platforms:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+111.86099999999999 614.7599999999999909 Td
+( AWS \(Lambda, EC2, S3, ECS/Fargate, EKS, RDS\); Azure \(Container Apps, Front Door, WAF, AKS, App) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 603.5599999999999454 Td
+(Service, Functions, Azure SQL\)) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 590.8600000000000136 Td
+(DevOps & Platform:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+123.8670000000000044 590.8600000000000136 Td
+( GitHub Actions, Jenkins, Docker, Podman, Kubernetes, Terraform, Ansible, Bicep, KEDA, Key Vault,) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 579.6600000000000819 Td
+(Entra ID) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 566.9600000000000364 Td
+(Observability & Reliability:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+151.8810000000000002 566.9600000000000364 Td
+( Datadog, Grafana, Kibana, Sentry, Log Analytics, monitoring, alerting, incident triage, service) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 555.7599999999999909 Td
+(availability) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 543.0600000000000591 Td
+(Backend & Data:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+110.7299999999999898 543.0600000000000591 Td
+( Python, Django, PHP, CodeIgniter, JavaScript, jQuery, REST APIs, MySQL/MariaDB, PostgreSQL, MSSQL) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+42. 530.3600000000001273 Td
+(Tools & ITSM:) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.122 0.306 0.475 rg
+99.159000000000006 530.3600000000001273 Td
+( Bash, PowerShell, ServiceNow, Git/GitHub, WordPress, Power BI Report Builder) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 510.6600000000000819 Td
+(PROFESSIONAL EXPERIENCE) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 506.6600000000000819 m
+553.2799999999999727 506.6600000000000819 l
+S
+BT
+/F2 9.4 Tf
+10.8099999999999987 TL
+0.09 0.212 0.365 rg
+42. 495.6600000000000819 Td
+(MACQUARIE CLOUD SERVICES) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.275 g
+469.7249999999999659 495.6600000000000819 Td
+(Pasig City, Philippines) Tj
+ET
+BT
+/F4 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+42. 484.6600000000000819 Td
+(DevOps Software Engineer) Tj
+ET
+BT
+/F1 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+481.5459999999999354 484.6600000000000819 Td
+(Jul 2023 - Present) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 470.6600000000000819 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 470.6600000000000819 Td
+(Built and maintained Bicep infrastructure-as-code for Azure Container Apps and production workloads, including Front Door) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 459.3600000000000705 Td
+(Premium, WAF, Key Vault, KEDA, Log Analytics, and identity integration.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 446.5600000000000591 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 446.5600000000000591 Td
+(Reduced staging deployment time from approximately 6 minutes to 52 seconds by updating container images in place instead of) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 435.2600000000000477 Td
+(reapplying the full infrastructure stack.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 422.4600000000000364 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 422.4600000000000364 Td
+(Improved GitHub Actions efficiency by reducing unnecessary test reruns and grouping dependency updates; CI configuration) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 411.160000000000025 Td
+(previously accounted for approximately 62% of visible runner usage.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 398.3600000000000136 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 398.3600000000000136 Td
+(Hardened deployment workflows with image-tag validation, actor allowlists, Trivy image scanning, release gating, and redaction) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 387.0600000000000023 Td
+(of sensitive values from what-if output.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 374.2599999999999909 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 374.2599999999999909 Td
+(Built an alert-driven Sentry triage pipeline that prioritizes P1-P3 issues, creates Jira tickets, and attempts tested fixes through) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 362.9599999999999795 Td
+(pull requests only when regression tests pass.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 350.1599999999999682 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 350.1599999999999682 Td
+(Monitored production alerts, investigated infrastructure incidents, and streamlined ITSM operations in ServiceNow while) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 338.8599999999999568 Td
+(automating executive reporting with Power BI.) Tj
+ET
+BT
+/F2 9.4 Tf
+10.8099999999999987 TL
+0.09 0.212 0.365 rg
+42. 322.0599999999999454 Td
+(SAMSUNG RESEARCH & DEVELOPMENT PHILIPPINES) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.275 g
+465.0499999999999545 322.0599999999999454 Td
+(Taguig City, Philippines) Tj
+ET
+BT
+/F4 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+42. 311.0599999999999454 Td
+(Cloud Engineer & Architect) Tj
+ET
+BT
+/F1 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+475.6719999999999686 311.0599999999999454 Td
+(Jan 2022 - Jul 2023) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 297.0599999999999454 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 297.0599999999999454 Td
+(Maintained cloud infrastructure supporting Samsung TV services, automated recurring operational tasks, and resolved Tier-1) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 285.7599999999999909 Td
+(escalated incidents to support high availability.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 272.9600000000000364 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 272.9600000000000364 Td
+(Established early DevOps and cloud-security practices for Samsung Cloud, including automated CI/CD and security-monitoring) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 261.6600000000000819 Td
+(frameworks.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 248.8600000000001273 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 248.8600000000001273 Td
+(Integrated Datadog and AWS monitoring capabilities to detect and mitigate infrastructure and application errors proactively.) Tj
+ET
+BT
+/F2 9.4 Tf
+10.8099999999999987 TL
+0.09 0.212 0.365 rg
+42. 232.0600000000001728 Td
+(SPRINGBOARD PHILIPPINES) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.275 g
+482.9849999999999568 232.0600000000001728 Td
+(Manila, Philippines) Tj
+ET
+BT
+/F4 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+42. 221.0600000000001728 Td
+(Developer) Tj
+ET
+BT
+/F1 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+470.5989999999999327 221.0600000000001728 Td
+(May 2018 - Oct 2021) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 207.0600000000001728 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 207.0600000000001728 Td
+(Led development of Alphera, an enterprise resource planning platform for maritime operations, from requirements through) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 195.7600000000002183 Td
+(delivery.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 182.9600000000002638 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 182.9600000000002638 Td
+(Led a startup competition team building an AI-powered recruitment platform and designed an early recommendation algorithm) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 171.6600000000003092 Td
+(for matching candidates with job listings.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 158.8600000000003547 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 158.8600000000003547 Td
+(Designed, built, and deployed automated cryptocurrency trading bots for strategy-driven market transactions.) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 146.0600000000004002 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 146.0600000000004002 Td
+(Delivered client-facing CMS and e-commerce solutions using CodeIgniter, JavaScript, and relational databases.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 3963
+>>
+stream
+0.7 w
+0.12 0.31 0.47 RG
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 796.8899999999999864 Td
+(SELECTED PROJECTS) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 792.8899999999999864 m
+553.2799999999999727 792.8899999999999864 l
+S
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 781.8899999999999864 Td
+(-  Internal AI Document Platform: Contributed to an Azure-hosted AI document-generation application and maintained Bicep) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 770.6899999999999409 Td
+(infrastructure for Container Apps, Front Door, WAF, Key Vault, and production delivery.) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 757.9900000000000091 Td
+(-  Automated Sentry Incident Triage: Built an alert-driven Python pipeline that triages Sentry issues, creates Jira tickets,) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 746.7899999999999636 Td
+(attempts fixes, and submits pull requests only after full tests and regression coverage pass.) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 734.0899999999999181 Td
+(-  Claude Code Agent Portfolio: Created reusable agent workflows for codebase exploration, GitHub engineering, testing,) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 722.8899999999999864 Td
+(Jira operations, DevOps collaboration, and technical issue resolution.) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 710.1899999999999409 Td
+(-  API Service Migration: Contributed to migration work that moved Portal API /objects functionality into the) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 698.9900000000000091 Td
+(api-service-management service.) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 686.2899999999999636 Td
+(-  Alphera ERP: Led end-to-end development of an ERP platform for maritime operations.) Tj
+ET
+BT
+/F2 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 673.5900000000000318 Td
+(-  AI-Powered Job Portal: Led a startup team to build a recruitment platform with an early candidate-to-job recommendation) Tj
+ET
+BT
+/F1 8.7 Tf
+10.004999999999999 TL
+0.133 g
+42. 662.3899999999999864 Td
+(algorithm.) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 642.6900000000000546 Td
+(EDUCATION) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 638.6900000000000546 m
+553.2799999999999727 638.6900000000000546 l
+S
+BT
+/F2 9.1 Tf
+10.4649999999999981 TL
+0.133 g
+42. 627.6900000000000546 Td
+(Quezon City University  |  Bachelor of Science in Information Technology) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.275 g
+42. 614.8600000000000136 Td
+(Quezon City, Philippines  |  2014 - 2018) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 594.4200000000000728 Td
+(CERTIFICATIONS) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 590.4200000000000728 m
+553.2799999999999727 590.4200000000000728 l
+S
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 579.4200000000000728 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 579.4200000000000728 Td
+(Microsoft Certified: Azure Fundamentals - Microsoft, 2024) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 566.6200000000000045 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 566.6200000000000045 Td
+(Build a Backend REST API with Python & Django - Udemy, 2025) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 553.8199999999999363 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 553.8199999999999363 Td
+(Kubernetes for the Absolute Beginners - Udemy, 2022) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+42. 541.0199999999999818 Td
+(-) Tj
+ET
+BT
+/F1 8.8 Tf
+10.1199999999999992 TL
+0.133 g
+55. 541.0199999999999818 Td
+(AWS: Monitoring and Reporting - LinkedIn Learning, 2022) Tj
+ET
+BT
+/F2 10.8 Tf
+12.4199999999999999 TL
+0.122 0.306 0.475 rg
+42. 521.2200000000000273 Td
+(LANGUAGES) Tj
+ET
+0.12 0.31 0.47 RG
+0.7 w
+42. 517.2200000000000273 m
+553.2799999999999727 517.2200000000000273 l
+S
+BT
+/F1 8.9 Tf
+10.2349999999999994 TL
+0.133 g
+42. 506.2199999999999704 Td
+(English | Tagalog) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R ]
+/Count 2
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+/F6 12 0 R
+/F7 13 0 R
+/F8 14 0 R
+/F9 15 0 R
+/F10 16 0 R
+/F11 17 0 R
+/F12 18 0 R
+/F13 19 0 R
+/F14 20 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+21 0 obj
+<<
+/Producer (jsPDF 3.0.4)
+/CreationDate (D:20261208183136+08'00')
+>>
+endobj
+22 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000015122 00000 n 
+0000016947 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000010970 00000 n 
+0000011107 00000 n 
+0000015185 00000 n 
+0000015310 00000 n 
+0000015440 00000 n 
+0000015573 00000 n 
+0000015711 00000 n 
+0000015835 00000 n 
+0000015964 00000 n 
+0000016096 00000 n 
+0000016232 00000 n 
+0000016360 00000 n 
+0000016487 00000 n 
+0000016616 00000 n 
+0000016749 00000 n 
+0000016851 00000 n 
+0000017197 00000 n 
+0000017283 00000 n 
+trailer
+<<
+/Size 23
+/Root 22 0 R
+/Info 21 0 R
+/ID [ <53E32AB4EBD1D45943D729409D873D54> <53E32AB4EBD1D45943D729409D873D54> ]
+>>
+startxref
+17387
+%%EOF
